@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Star Shops</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#10121c;
+  color:white;
+  font-family:Arial,sans-serif;
+}
+header{
+  padding:22px;
+  background:#191c2b;
+  text-align:center;
+}
+header h1{margin:0;color:#ffd65a}
+header p{color:#aaa}
+main{padding:18px}
+h2{margin-top:10px}
+.products{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+}
+.product{
+  background:#1d2233;
+  border-radius:14px;
+  padding:15px;
+  text-align:center;
+}
+.product .emoji{font-size:42px}
+.product h3{margin:10px 0}
+.price{
+  color:#ffd65a;
+  font-weight:bold;
+  margin:12px;
+}
+button{
+  background:#2688e8;
+  color:white;
+  border:0;
+  border-radius:9px;
+  padding:12px;
+  width:100%;
+  font-weight:bold;
+}
+button:active{opacity:.8}
+#cart{
+  background:#1d2233;
+  padding:16px;
+  border-radius:14px;
+  margin-top:20px;
+}
+footer{text-align:center;color:#888;padding:25px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>⭐ Star Shops</h1>
+  <p>Magazinul tău digital</p>
+</header>
+
+<main>
+  <h2>Produse disponibile</h2>
+
+  <div class="products">
+    <div class="product">
+      <div class="emoji">🎁</div>
+      <h3>Gift Box</h3>
+      <p>Un cadou digital</p>
+      <div class="price">50 ⭐</div>
+      <button onclick="addToCart('Gift Box',50)">
+        Adaugă în coș
+      </button>
+    </div>
+
+    <div class="product">
+      <div class="emoji">💎</div>
+      <h3>Premium</h3>
+      <p>Acces digital premium</p>
+      <div class="price">100 ⭐</div>
+      <button onclick="addToCart('Premium',100)">
+        Adaugă în coș
+      </button>
+    </div>
+
+    <div class="product">
+      <div class="emoji">🎨</div>
+      <h3>Avatar Pack</h3>
+      <p>Pachet de imagini digitale</p>
+      <div class="price">25 ⭐</div>
+      <button onclick="addToCart('Avatar Pack',25)">
+        Adaugă în coș
+      </button>
+    </div>
+
+    <div class="product">
+      <div class="emoji">📦</div>
+      <h3>Special Pack</h3>
+      <p>Pachet digital special</p>
+      <div class="price">75 ⭐</div>
+      <button onclick="addToCart('Special Pack',75)">
+        Adaugă în coș
+      </button>
+    </div>
+  </div>
+
+  <div id="cart">
+    <h2>🛒 Coșul tău</h2>
+    <p id="items">Coșul este gol.</p>
+    <p id="total">Total: 0 ⭐</p>
+    <button onclick="checkout()">Continuă</button>
+  </div>
+</main>
+
+<footer>
+  Star Shops • Magazin digital
+</footer>
+
+<script>
+let cart = [];
+function addToCart(name,price){
+  cart.push({name,price});
+  updateCart();
+}
+function updateCart(){
+  document.getElementById("items").textContent =
+    cart.map(x=>x.name).join(", ") || "Coșul este gol.";
+  document.getElementById("total").textContent =
+    "Total: " + cart.reduce((s,x)=>s+x.price,0) + " ⭐";
+}
+function checkout(){
+  if(cart.length===0){
+    alert("Adaugă un produs în coș!");
+    return;
+  }
+  alert("Urmează conectarea plății Telegram Stars.");
+}
+</script>
+
+</body>
+</html>
